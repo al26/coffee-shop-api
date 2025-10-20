@@ -1,0 +1,40 @@
+@host = http://localhost:8080
+@json = application/json
+
+### Get all menu items
+GET {{host}}/api/menu-items
+
+### Create a new menu item (valid)
+POST {{host}}/api/menu-items
+Content-Type: {{json}}
+
+{
+  "name": "Cappuccino",
+  "category": "COFFEE",
+  "price": 45000,
+  "isAvailable": true,
+  "description": "Espresso with steamed milk foam"
+}
+
+### Create a new menu item (invalid: missing name)
+POST {{host}}/api/menu-items
+Content-Type: {{json}}
+
+{
+  "category": "COFFEE",
+  "price": 30000
+}
+
+### Update price and availability
+# Replace {id} with a real ID returned from create
+PUT {{host}}/api/menu-items/1
+Content-Type: {{json}}
+
+{
+  "price": 48000,
+  "isAvailable": false
+}
+
+### Export menu as TXT (downloads MENU_LIST.txt)
+GET {{host}}/api/menu-items/export
+Accept: text/plain
